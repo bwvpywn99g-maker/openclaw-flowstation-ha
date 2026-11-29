@@ -1,0 +1,9 @@
+{
+  "config": {
+    "step": {"user": {"title": "FlowStation", "description": "Verbinde dich mit der FlowStation im lokalen Netz. Benutzername und Passwort sind optional, wenn die FlowStation ungeschützt betrieben wird.", "data": {"host": "Host oder URL", "port": "Port", "username": "Benutzername", "password": "Passwort"}}},
+    "error": {"cannot_connect": "Verbindung oder Anmeldung fehlgeschlagen."}
+  },
+  "options": {
+    "step": {"init": {"title": "Empfängerlisten", "description": "Pro Zeile Anzeigename|Kennung eintragen, zum Beispiel Leitstelle|1234567.", "data": {"sds_recipients": "TETRA-Empfänger (ISSI)", "dapnet_recipients": "DAPNET-Rufzeichen", "dapnet_groups": "DAPNET-Sendergruppen", "tetra_groups": "TETRA Gruppen (GSSI)"}}}
+  }
+}

@@ -1,0 +1,29 @@
+send_sds:
+  name: SDS senden
+  fields:
+    recipient: {required: true, selector: {text: {}}}
+    message: {required: true, selector: {text: {multiline: false}}}
+send_callout:
+  name: Callout senden
+  fields:
+    recipient: {required: true, selector: {text: {}}}
+    source_issi: {required: true, selector: {number: {min: 1, max: 16777215, mode: box}}}
+    incident: {required: true, selector: {number: {min: 1, max: 256, mode: box}}}
+    message: {required: true, selector: {text: {multiline: false}}}
+send_dgna:
+  name: DGNA zuweisen oder entfernen
+  fields:
+    issi: {selector: {number: {min: 1, max: 16777215, mode: box}}}
+    radio: {selector: {text: {multiline: false}}}
+    gssi: {selector: {number: {min: 1, max: 16777215, mode: box}}}
+    group: {selector: {text: {multiline: false}}}
+    mnemonic: {selector: {text: {multiline: false}}}
+    attachment_mode: {selector: {number: {min: 0, max: 5, mode: box}}}
+    attach: {selector: {boolean: {}}}
+send_dapnet:
+  name: DAPNET-Nachricht senden
+  fields:
+    text: {required: true, selector: {text: {multiline: false}}}
+    recipients: {selector: {text: {multiple: true}}}
+    group_recipients: {selector: {text: {multiple: true}}}
+    emergency: {selector: {boolean: {}}}

@@ -1,0 +1,81 @@
+# Lovelace view fragment; intended for a dashboard after the integration is installed.
+# Button Card must be present (already registered on the target HASS instance).
+title: Funk
+path: funk
+icon: mdi:radio-handheld
+cards:
+  - type: entities
+    title: TETRA SDS
+    entities:
+      - select.flowstation_sds_recipients
+      - text.flowstation_sds_message
+  - type: custom:button-card
+    name: SDS senden
+    icon: mdi:send
+    tap_action:
+      action: call-service
+      service: flowstation.send_sds
+      service_data:
+        recipient: "[[[ return states['select.flowstation_sds_recipients']?.state || ''; ]]]"
+        message: "[[[ return states['text.flowstation_sds_message']?.state || ''; ]]]"
+  - type: entities
+    title: TETRA Callout
+    entities:
+      - select.flowstation_sds_recipients
+      - text.flowstation_callout_source_issi
+      - text.flowstation_callout_message
+  - type: custom:button-card
+    name: Callout senden
+    icon: mdi:alarm-light
+    tap_action:
+      action: call-service
+      service: flowstation.send_callout
+      service_data:
+        recipient: "[[[ return states['select.flowstation_sds_recipients']?.state || ''; ]]]"
+        source_issi: "[[[ return Number(states['text.flowstation_callout_source_issi']?.state || 0); ]]]"
+        incident: 1
+        message: "[[[ return states['text.flowstation_callout_message']?.state || ''; ]]]"
+  - type: entities
+    title: DAPNET
+    entities:
+      - select.flowstation_dapnet_recipients
+      - select.flowstation_dapnet_groups
+      - text.flowstation_dapnet_message
+  - type: custom:button-card
+    name: DAPNET senden
+    icon: mdi:send
+    tap_action:
+      action: call-service
+      service: flowstation.send_dapnet
+      service_data:
+        recipients:
+          - "[[[ return states['select.flowstation_dapnet_recipients']?.state || ''; ]]]"
+        group_recipients:
+          - "[[[ return states['select.flowstation_dapnet_groups']?.state || ''; ]]]"
+        text: "[[[ return states['text.flowstation_dapnet_message']?.state || ''; ]]]"
+  - type: custom:button-card
+    name: TETRA-Gruppe zuweisen
+    icon: mdi:account-multiple-plus
+    tap_action:
+      action: call-service
+      service: flowstation.send_dgna
+      service_data:
+        radio: "[[[ return states['select.flowstation_sds_recipients']?.state || ''; ]]]"
+        group: "[[[ return states['select.flowstation_tetra_groups']?.state || ''; ]]]"
+        attach: true
+        attachment_mode: 0
+  - type: custom:button-card
+    name: TETRA-Gruppe entfernen
+    icon: mdi:account-multiple-minus
+    tap_action:
+      action: call-service
+      service: flowstation.send_dgna
+      service_data:
+        radio: "[[[ return states['select.flowstation_sds_recipients']?.state || ''; ]]]"
+        group: "[[[ return states['select.flowstation_tetra_groups']?.state || ''; ]]]"
+        attach: false
+  - type: entities
+    title: DGNA / Rufgruppen
+    entities:
+      - select.flowstation_sds_recipients
+      - select.flowstation_tetra_groups

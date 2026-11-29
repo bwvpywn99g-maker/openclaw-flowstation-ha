@@ -1,0 +1,10 @@
+{
+  "domain": "flowstation",
+  "name": "FlowStation",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/razvanzeces/flowstation",
+  "iot_class": "local_push",
+  "integration_type": "service",
+  "requirements": []
+}
