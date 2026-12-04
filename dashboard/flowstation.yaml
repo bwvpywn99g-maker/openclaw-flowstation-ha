@@ -1,5 +1,5 @@
-# Lovelace view fragment; intended for a dashboard after the integration is installed.
-# Button Card must be present (already registered on the target HASS instance).
+# Lovelace view fragment. Add as a view in a storage dashboard.
+# Requires the installed FlowStation integration and button-card.
 title: Funk
 path: funk
 icon: mdi:radio-handheld
@@ -53,29 +53,31 @@ cards:
         group_recipients:
           - "[[[ return states['select.flowstation_dapnet_groups']?.state || ''; ]]]"
         text: "[[[ return states['text.flowstation_dapnet_message']?.state || ''; ]]]"
-  - type: custom:button-card
-    name: TETRA-Gruppe zuweisen
-    icon: mdi:account-multiple-plus
-    tap_action:
-      action: call-service
-      service: flowstation.send_dgna
-      service_data:
-        radio: "[[[ return states['select.flowstation_sds_recipients']?.state || ''; ]]]"
-        group: "[[[ return states['select.flowstation_tetra_groups']?.state || ''; ]]]"
-        attach: true
-        attachment_mode: 0
-  - type: custom:button-card
-    name: TETRA-Gruppe entfernen
-    icon: mdi:account-multiple-minus
-    tap_action:
-      action: call-service
-      service: flowstation.send_dgna
-      service_data:
-        radio: "[[[ return states['select.flowstation_sds_recipients']?.state || ''; ]]]"
-        group: "[[[ return states['select.flowstation_tetra_groups']?.state || ''; ]]]"
-        attach: false
   - type: entities
     title: DGNA / Rufgruppen
     entities:
       - select.flowstation_sds_recipients
       - select.flowstation_tetra_groups
+  - type: horizontal-stack
+    cards:
+      - type: custom:button-card
+        name: Gruppe zuweisen
+        icon: mdi:account-multiple-plus
+        tap_action:
+          action: call-service
+          service: flowstation.send_dgna
+          service_data:
+            radio: "[[[ return states['select.flowstation_sds_recipients']?.state || ''; ]]]"
+            group: "[[[ return states['select.flowstation_tetra_groups']?.state || ''; ]]]"
+            attach: true
+            attachment_mode: 0
+      - type: custom:button-card
+        name: Gruppe entfernen
+        icon: mdi:account-multiple-minus
+        tap_action:
+          action: call-service
+          service: flowstation.send_dgna
+          service_data:
+            radio: "[[[ return states['select.flowstation_sds_recipients']?.state || ''; ]]]"
+            group: "[[[ return states['select.flowstation_tetra_groups']?.state || ''; ]]]"
+            attach: false
